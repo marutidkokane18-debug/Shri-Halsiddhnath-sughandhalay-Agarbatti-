@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>श्री हालसिद्धनाथ सुगंधालय अगरबत्ती</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#fff8ed;color:#342315}
+header{background:linear-gradient(135deg,#5b260d,#a64b16);color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(24px,5vw,38px)}header p{margin:10px 0 0}
+main{max-width:960px;margin:auto;padding:18px}.intro{background:#ffedd2;padding:16px;border-radius:12px;text-align:center;margin-bottom:18px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border:1px solid #efd8b8;border-radius:14px;padding:18px;box-shadow:0 3px 10px #00000008}
+.product-icon{font-size:48px;text-align:center}.card h3{text-align:center;margin:8px 0}.price{text-align:center;font-size:22px;font-weight:bold;color:#9b3d0d}
+button{border:0;border-radius:9px;padding:12px 16px;background:#8d3510;color:white;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
+button.secondary{background:#5b260d}section{margin:22px 0}h2{color:#79320f}
+form{background:white;padding:18px;border:1px solid #efd8b8;border-radius:14px}
+label{display:block;margin:12px 0 5px;font-weight:bold}input,textarea,select{width:100%;padding:12px;border:1px solid #cdb99f;border-radius:8px;font-size:16px}
+.cartline{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #eee}
+.qty button{width:auto;padding:5px 12px;margin:0}.qty{display:flex;align-items:center;gap:8px}
+.total{font-size:22px;font-weight:bold;text-align:right;margin-top:14px}
+.note{font-size:13px;color:#6c5a48;line-height:1.5}
+footer{text-align:center;background:#5b260d;color:white;padding:18px;margin-top:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>श्री हालसिद्धनाथ सुगंधालय अगरबत्ती</h1>
+<p>श्री हालसिद्धनाथ प्रसन्न 🙏 | सुगंधित अगरबत्ती</p>
+</header>
+<main>
+<div class="intro"><strong>आपका स्वागत है!</strong><br>पूजा और घर की सुगंध के लिए हमारी अगरबत्ती उपलब्ध है।</div>
+<section>
+<h2>हमारे उत्पाद</h2>
+<div class="products">
+<div class="card"><div class="product-icon">🪔</div><h3>सुगंधित अगरबत्ती – 100 ग्राम</h3><div class="price">₹70</div><button onclick="add(0)">कार्ट में जोड़ें</button></div>
+<div class="card"><div class="product-icon">🌼</div><h3>सुगंधित अगरबत्ती – 250 ग्राम</h3><div class="price">₹149</div><button onclick="add(1)">कार्ट में जोड़ें</button></div>
+</div>
+</section>
+<section>
+<h2>आपका कार्ट</h2><div class="card" id="cart"><p>अभी कार्ट खाली है।</p></div>
+</section>
+<section>
+<h2>ऑर्डर विवरण</h2>
+<form id="orderForm">
+<label for="customer">आपका नाम</label><input id="customer" required placeholder="पूरा नाम">
+<label for="phone">मोबाइल नंबर</label><input id="phone" required type="tel" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
+<label for="address">पूरा पता</label><textarea id="address" required rows="3" placeholder="गाँव, तालुका, जिला, पिनकोड"></textarea>
+<label for="payment">भुगतान का तरीका</label><select id="payment" required><option value="Cash on Delivery (COD)">कैश ऑन डिलीवरी (COD)</option><option value="UPI">UPI</option></select>
+<p class="note">यह शुरुआती वेबसाइट पेज है। ऑर्डर को ऑनलाइन दुकान तक भेजने और UPI भुगतान चालू करने के लिए दुकानदार का WhatsApp नंबर तथा UPI ID जोड़ना होगा।</p>
+<button type="submit">ऑर्डर विवरण तैयार करें</button>
+</form>
+</section>
+<section><h2>संपर्क / दुकान का पता</h2><div class="card">आप्पाचीवाडी, तालुका निपाणी, जिला बेलगावी, कर्नाटक</div></section>
+</main>
+<footer>श्री हालसिद्धनाथ सुगंधालय अगरबत्ती</footer>
+<script>
+const items=[{name:"सुगंधित अगरबत्ती – 100 ग्राम",price:70},{name:"सुगंधित अगरबत्ती – 250 ग्राम",price:149}];
+let cart=[0,0];
+function add(i){cart[i]++;render()}
+function change(i,d){cart[i]=Math.max(0,cart[i]+d);render()}
+function render(){
+ const el=document.getElementById("cart");
+ if(cart.every(q=>q===0)){el.innerHTML="<p>अभी कार्ट खाली है।</p>";return}
+ let sum=0,content="";
+ cart.forEach((q,i)=>{if(q){sum+=q*items[i].price;content+=`<div class="cartline"><div>${items[i].name}<br>₹${items[i].price} × ${q}</div><div class="qty"><button type="button" onclick="change(${i},-1)">−</button><span>${q}</span><button type="button" onclick="change(${i},1)">+</button></div></div>`}});
+ el.innerHTML=content+`<div class="total">कुल: ₹${sum}</div>`;
+}
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(cart.every(q=>q===0)){alert("पहले कार्ट में उत्पाद जोड़ें।");return}
+ let total=cart.reduce((s,q,i)=>s+q*items[i].price,0);
+ let details="ऑर्डर विवरण\\nनाम: "+document.getElementById("customer").value+"\\nमोबाइल: "+document.getElementById("phone").value+"\\nपता: "+document.getElementById("address").value+"\\nभुगतान: "+document.getElementById("payment").value+"\\n";
+ cart.forEach((q,i)=>{if(q)details+=items[i].name+" × "+q+" = ₹"+(q*items[i].price)+"\\n"});
+ details+="कुल: ₹"+total;
+ alert("ऑर्डर विवरण तैयार है। इसे दुकान तक भेजने के लिए WhatsApp नंबर/ऑर्डर प्रणाली जोड़ना बाकी है।\\n\\n"+details);
+});
+</script>
+</body>
+</html>
